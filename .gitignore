@@ -1,0 +1,13 @@
+# Root ignores for monorepo
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/.DS_Store
+**/coverage
+**/*.log
+
+# Env files
+**/.env.local
+**/.env
+

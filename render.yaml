@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: jinro-server
+    env: node
+    rootDir: jinro_server
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: CLIENT_ORIGIN
+        value: https://CHANGE_ME-jinro-client.onrender.com
+
+  - type: web
+    name: jinro-client
+    env: node
+    rootDir: jinro_client
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: NEXT_PUBLIC_SOCKET_URL
+        value: https://CHANGE_ME-jinro-server.onrender.com
+
